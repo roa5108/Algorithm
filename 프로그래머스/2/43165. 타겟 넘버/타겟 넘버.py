@@ -2,7 +2,7 @@ def solution(numbers, target):
     
     def dfs(idx, total):
         if idx==len(numbers):
-            if (total == target):
+            if total == target:
                 return 1
             else:
                 return 0
