@@ -1,33 +1,38 @@
 import math
 
-def solution(n):
-    arr=[]
-    
-    isprime=[True]*(n+1)
-    isprime[0]=isprime[1]=False
-    for i in range(2, int(n**0.5)+1):
-        if isprime[i]:
-            for j in range(i*i, n+1, i):
-                isprime[j]=False
-    arr=[i for i, prime in enumerate(isprime) if prime]
 
-    left=0
-    right=0
+def solution(n):
+    arr = []
+
+    def sosu(k):
+        if k < 2:
+            return False
+        for i in range(2, (int(k**0.5)) + 1):
+            if k % i == 0:
+                return False
+        return True
+
+    for i in range(2, n + 1):
+        if sosu(i):
+            arr.append(i)
+
     answer = 0
-    curr=0
-    
+    left = 0
+    right = 0
+    curr = 0
+
     while True:
-        if curr>=n:
-            if curr==n:
-                answer+=1
-            curr-=arr[left]
-            left+=1
+        if curr >= n:
+            if curr == n:
+                answer += 1
+            curr -= arr[left]
+            left += 1
         else:
-            if right==len(arr):
+            if right == len(arr):
                 break
-            curr+=arr[right]
-            right+=1
-        
+            curr += arr[right]
+            right += 1
+
     return answer
 
 
