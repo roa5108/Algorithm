@@ -16,8 +16,6 @@ def solution(progresses, speeds):
         while q and q[0]<=cur:
             q.popleft()
             tmp+=1
-        else:
-            answer.append(tmp)
-            tmp=1
+        answer.append(tmp)
             
     return answer
