@@ -21,6 +21,7 @@ def solution(n):
         if diff==n:
             answer+=1
             right+=1
+            left+=1
         elif diff<n:
             right+=1
         else:
