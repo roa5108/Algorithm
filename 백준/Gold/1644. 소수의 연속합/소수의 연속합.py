@@ -1,38 +1,31 @@
-import math
-
-
 def solution(n):
-    arr = []
+    is_prime=[True]*(n+1)
+    is_prime[0]=is_prime[1]=False
 
-    def sosu(k):
-        if k < 2:
-            return False
-        for i in range(2, (int(k**0.5)) + 1):
-            if k % i == 0:
-                return False
-        return True
+    for i in range(2, int(n**0.5)+1):
+        if is_prime[i]:
+            for j in range(i*i, n+1, i):
+                is_prime[j]=False
+    primes=[i for i, ok in enumerate(is_prime) if ok]
 
-    for i in range(2, n + 1):
-        if sosu(i):
-            arr.append(i)
+    prefix=[0]
+    for p in primes:
+        prefix.append(prefix[-1]+p)
 
     answer = 0
-    left = 0
-    right = 0
-    curr = 0
-
-    while True:
-        if curr >= n:
-            if curr == n:
-                answer += 1
-            curr -= arr[left]
-            left += 1
+    left, right=0,1
+    m=len(prefix)
+    
+    while right<m:
+        diff=prefix[right]-prefix[left]
+        if diff==n:
+            answer+=1
+            right+=1
+        elif diff<n:
+            right+=1
         else:
-            if right == len(arr):
-                break
-            curr += arr[right]
-            right += 1
-
+            left+=1
+            
     return answer
 
 
